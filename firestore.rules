@@ -1,0 +1,171 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Core Helper Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        ('email' in request.auth.token &&
+         'email_verified' in request.auth.token &&
+         request.auth.token.email == 'kureshisaad633@gmail.com' &&
+         request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 300)) &&
+             data.ratePerKg is int && data.ratePerKg >= 1 && data.ratePerKg <= 50000 &&
+             data.imageKey in ['curry', 'boneless', 'wings', 'hero'] &&
+             data.defaultCut is string && data.defaultCut.size() >= 1 && data.defaultCut.size() <= 60 &&
+             data.minWeightGrams is int && data.minWeightGrams >= 50 && data.minWeightGrams <= 10000 &&
+             data.available is bool &&
+             data.customProduct is bool &&
+             (!('tag' in data) || (data.tag is string && data.tag.size() <= 30)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidShopSettings(data) {
+      return data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 80 &&
+             (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 120)) &&
+             (!('ownerPhone' in data) || (data.ownerPhone is string && data.ownerPhone.size() <= 25)) &&
+             data.upiId is string && data.upiId.size() >= 3 && data.upiId.size() <= 100 &&
+             data.upiAccountName is string && data.upiAccountName.size() >= 2 && data.upiAccountName.size() <= 80 &&
+             (!('upiNote' in data) || (data.upiNote is string && data.upiNote.size() <= 250)) &&
+             data.deliveryWindow is string && data.deliveryWindow.size() >= 3 && data.deliveryWindow.size() <= 60 &&
+             data.serviceArea is string && data.serviceArea.size() >= 2 && data.serviceArea.size() <= 80 &&
+             data.freeDeliveryAbove is int && data.freeDeliveryAbove >= 0 && data.freeDeliveryAbove <= 100000 &&
+             data.deliveryCharge is int && data.deliveryCharge >= 0 && data.deliveryCharge <= 5000 &&
+             (!('dailyRateNotice' in data) || (data.dailyRateNotice is string && data.dailyRateNotice.size() <= 300)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.orderCode is string && data.orderCode.size() >= 3 && data.orderCode.size() <= 30 &&
+             data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+             data.customerPhone is string && data.customerPhone.size() >= 10 && data.customerPhone.size() <= 15 &&
+             data.area is string && data.area.size() >= 2 && data.area.size() <= 80 &&
+             data.address is string && data.address.size() >= 5 && data.address.size() <= 300 &&
+             data.deliverySlot is string && data.deliverySlot.size() >= 3 && data.deliverySlot.size() <= 60 &&
+             data.paymentMethod in ['COD', 'UPI'] &&
+             data.paymentStatus in ['Pending', 'Verify Pending', 'Paid'] &&
+             (!('upiRef' in data) || (data.upiRef is string && data.upiRef.size() <= 60)) &&
+             data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 4000 &&
+             data.totalWeightGrams is int && data.totalWeightGrams >= 50 && data.totalWeightGrams <= 500000 &&
+             data.subtotal is int && data.subtotal >= 0 && data.subtotal <= 1000000 &&
+             data.deliveryFee is int && data.deliveryFee >= 0 && data.deliveryFee <= 50000 &&
+             data.totalAmount is int && data.totalAmount >= 0 && data.totalAmount <= 1050000 &&
+             data.status in ['PENDING', 'CONFIRMED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'] &&
+             (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 500)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Catalog & Daily Rates (public to authenticated shoppers, admin-managed)
+    match /products/{productId} {
+      allow get: if isSignedIn() && isValidId(productId);
+      allow list: if isSignedIn();
+
+      allow create: if isAdmin() &&
+                       isValidId(productId) &&
+                       incoming().keys().hasAll(['name', 'category', 'ratePerKg', 'imageKey', 'defaultCut', 'minWeightGrams', 'available', 'customProduct', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['name', 'category', 'description', 'ratePerKg', 'imageKey', 'defaultCut', 'minWeightGrams', 'available', 'customProduct', 'tag', 'createdAt', 'updatedAt']) &&
+                       isValidProduct(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(productId) &&
+                       isValidProduct(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'description', 'ratePerKg', 'imageKey', 'defaultCut', 'minWeightGrams', 'available', 'customProduct', 'tag', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // 2. Global Shop & UPI Settings (single doc 'default')
+    match /shop_settings/{settingId} {
+      allow get: if isSignedIn() && isValidId(settingId) && settingId == 'default';
+      allow list: if false;
+
+      allow create: if isAdmin() &&
+                       settingId == 'default' &&
+                       incoming().keys().hasAll(['businessName', 'upiId', 'upiAccountName', 'deliveryWindow', 'serviceArea', 'freeDeliveryAbove', 'deliveryCharge', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['businessName', 'tagline', 'ownerPhone', 'upiId', 'upiAccountName', 'upiNote', 'deliveryWindow', 'serviceArea', 'freeDeliveryAbove', 'deliveryCharge', 'dailyRateNotice', 'updatedAt']) &&
+                       isValidShopSettings(incoming());
+
+      allow update: if isAdmin() &&
+                       settingId == 'default' &&
+                       isValidShopSettings(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['businessName', 'tagline', 'ownerPhone', 'upiId', 'upiAccountName', 'upiNote', 'deliveryWindow', 'serviceArea', 'freeDeliveryAbove', 'deliveryCharge', 'dailyRateNotice', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    // 3. Orders (strict per-user PII isolation + admin fulfillment access)
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) &&
+                    (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn() &&
+                     (existing().userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'PENDING' &&
+                       incoming().paymentStatus in ['Pending', 'Verify Pending'] &&
+                       incoming().keys().hasAll(['userId', 'orderCode', 'customerName', 'customerPhone', 'area', 'address', 'deliverySlot', 'paymentMethod', 'paymentStatus', 'itemsSummary', 'totalWeightGrams', 'subtotal', 'deliveryFee', 'totalAmount', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'orderCode', 'customerName', 'customerPhone', 'area', 'address', 'deliverySlot', 'paymentMethod', 'paymentStatus', 'upiRef', 'itemsSummary', 'totalWeightGrams', 'subtotal', 'deliveryFee', 'totalAmount', 'status', 'adminNotes', 'createdAt', 'updatedAt']) &&
+                       isValidOrder(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         (isAdmin() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'adminNotes', 'updatedAt'])) ||
+                         (existing().userId == request.auth.uid &&
+                          existing().status == 'PENDING' &&
+                          incoming().status == 'CANCELLED' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+                       );
+
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // 4. Trusted Admin Lookup (never client-writable)
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

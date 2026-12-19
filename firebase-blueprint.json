@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Fresh poultry catalog item and live daily rate per kg managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name of the chicken cut" },
+        "category": { "type": "string", "description": "Product category" },
+        "description": { "type": "string", "description": "Short product description" },
+        "ratePerKg": { "type": "integer", "description": "Daily rate in INR per kg" },
+        "imageKey": { "type": "string", "enum": ["curry", "boneless", "wings", "hero"] },
+        "defaultCut": { "type": "string", "description": "Default cutting style" },
+        "minWeightGrams": { "type": "integer", "description": "Minimum selectable weight in grams" },
+        "available": { "type": "boolean", "description": "Whether item is in stock today" },
+        "customProduct": { "type": "boolean", "description": "Whether added as a custom product" },
+        "tag": { "type": "string", "description": "Short badge label" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["name", "category", "ratePerKg", "imageKey", "defaultCut", "minWeightGrams", "available", "customProduct", "createdAt", "updatedAt"]
+    },
+    "ShopSettings": {
+      "title": "ShopSettings",
+      "description": "Global Kadri Chicken Supplier configuration including UPI account and 1 PM - 5 PM delivery window.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "ownerPhone": { "type": "string" },
+        "upiId": { "type": "string" },
+        "upiAccountName": { "type": "string" },
+        "upiNote": { "type": "string" },
+        "deliveryWindow": { "type": "string" },
+        "serviceArea": { "type": "string" },
+        "freeDeliveryAbove": { "type": "integer" },
+        "deliveryCharge": { "type": "integer" },
+        "dailyRateNotice": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["businessName", "upiId", "upiAccountName", "deliveryWindow", "serviceArea", "freeDeliveryAbove", "deliveryCharge", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer poultry order scoped to userId with admin fulfillment control.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "orderCode": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "area": { "type": "string" },
+        "address": { "type": "string" },
+        "deliverySlot": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Verify Pending", "Paid"] },
+        "upiRef": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "totalWeightGrams": { "type": "integer" },
+        "subtotal": { "type": "integer" },
+        "deliveryFee": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "orderCode", "customerName", "customerPhone", "area", "address", "deliverySlot", "paymentMethod", "paymentStatus", "itemsSummary", "totalWeightGrams", "subtotal", "deliveryFee", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin marker document (server/console managed only).",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["enabled"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Live catalog and daily poultry rates readable by signed-in users, writable by admins only."
+    },
+    "/shop_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ShopSettings" },
+      "description": "Single global shop/UPI settings doc ('default') readable by signed-in users, writable by admins only."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders readable/listable by the owning user or admin; creatable by signed-in user; fulfillment managed by admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Read-only admin membership lookup for the owning UID."
+    }
+  }
+}

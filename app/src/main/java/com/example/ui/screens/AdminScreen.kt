@@ -29,6 +29,8 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Logout
+import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Save
@@ -104,6 +106,7 @@ fun AdminScreen(
     onSaveOrderNotes: (Int, String) -> Unit,
     onDeleteOrder: (OrderEntity) -> Unit,
     onSaveSettings: (ShopSettingsEntity) -> Unit,
+    onInitializeCatalog: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     if (settings.pinLockEnabled && !adminUnlocked) {
@@ -158,16 +161,20 @@ fun AdminScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Local device store • Manage orders & daily rates",
+                            text = "Live cloud server • Synced with all customers",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
-                if (settings.pinLockEnabled) {
-                    IconButton(onClick = onLock) {
-                        Icon(Icons.Rounded.Lock, contentDescription = "Lock admin")
-                    }
+                IconButton(
+                    onClick = onLock,
+                    modifier = Modifier.testTag("admin_sign_out_button")
+                ) {
+                    Icon(
+                        imageVector = if (settings.pinLockEnabled) Icons.Rounded.Lock else Icons.Rounded.Logout,
+                        contentDescription = if (settings.pinLockEnabled) "Lock admin" else "Sign out"
+                    )
                 }
             }
 
@@ -217,7 +224,8 @@ fun AdminScreen(
                 products = products,
                 onAddClick = { showAddProductSheet = true },
                 onEditProduct = { editingProduct = it },
-                onToggleAvailability = onToggleAvailability
+                onToggleAvailability = onToggleAvailability,
+                onInitializeCatalog = onInitializeCatalog
             )
             3 -> AdminSettingsTab(
                 settings = settings,
@@ -560,7 +568,8 @@ private fun AdminProductsTab(
     products: List<ProductEntity>,
     onAddClick: () -> Unit,
     onEditProduct: (ProductEntity) -> Unit,
-    onToggleAvailability: (ProductEntity) -> Unit
+    onToggleAvailability: (ProductEntity) -> Unit,
+    onInitializeCatalog: (() -> Unit)? = null
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -579,6 +588,37 @@ private fun AdminProductsTab(
                 Icon(Icons.Rounded.Add, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Add Custom Product")
+            }
+        }
+
+        if (products.isEmpty() && onInitializeCatalog != null) {
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text("Your online menu is empty", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Load the default Kadri Chicken cuts, rates, and UPI settings to your online server in one tap.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                        Button(
+                            onClick = onInitializeCatalog,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.testTag("admin_init_catalog_button")
+                        ) {
+                            Icon(Icons.Rounded.CloudDone, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Initialize Default Menu")
+                        }
+                    }
+                }
             }
         }
 
@@ -745,31 +785,26 @@ private fun AdminSettingsTab(
         item {
             Card(
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f)),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("Admin PIN Protection", style = MaterialTheme.typography.titleMedium)
-                            Text("Lock the Admin panel with a 4-digit PIN", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        Switch(checked = pinLockEnabled, onCheckedChange = { pinLockEnabled = it })
-                    }
-                    if (pinLockEnabled) {
-                        OutlinedTextField(
-                            value = adminPin,
-                            onValueChange = { adminPin = it.filter { c -> c.isDigit() }.take(6) },
-                            label = { Text("Admin PIN") },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                            visualTransformation = PasswordVisualTransformation(),
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp)
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CloudDone,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(28.dp)
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("Cloud Admin Security", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Admin access is protected by your verified Google owner account. Changes sync live to all customers.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

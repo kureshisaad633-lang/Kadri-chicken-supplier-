@@ -5,62 +5,94 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.ShoppingCart
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.credentials.CredentialManager
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.cloud.KadriFirestoreRepository
+import com.example.data.cloud.OWNER_ADMIN_EMAIL
 import com.example.data.local.KadriDatabase
 import com.example.data.local.KadriRepository
 import com.example.data.model.OrderStatus
+import com.example.ui.auth.AuthScreen
+import com.example.ui.auth.signOutUser
 import com.example.ui.screens.AdminScreen
 import com.example.ui.screens.CartCheckoutScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.OrdersScreen
 import com.example.ui.theme.KadriChickenTheme
 import com.example.ui.viewmodel.AppDestination
+import com.example.ui.viewmodel.CloudUiState
 import com.example.ui.viewmodel.KadriViewModel
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -69,17 +101,51 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             KadriChickenTheme {
-                val vm: KadriViewModel = viewModel(
-                    factory = viewModelFactory {
-                        initializer {
-                            val app = checkNotNull(this[APPLICATION_KEY])
-                            val db = KadriDatabase.getDatabase(app)
-                            KadriViewModel(KadriRepository(db.kadriDao()))
-                        }
-                    }
-                )
-                KadriChickenApp(viewModel = vm)
+                KadriAppRoot()
             }
+        }
+    }
+}
+
+@Composable
+private fun KadriAppRoot() {
+    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+
+    DisposableEffect(Unit) {
+        val listener = FirebaseAuth.AuthStateListener { auth ->
+            currentUser = auth.currentUser
+        }
+        Firebase.auth.addAuthStateListener(listener)
+        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+    }
+
+    val user = currentUser
+    if (user == null) {
+        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+    } else {
+        val uid = user.uid
+        val email = user.email.orEmpty()
+        val isAdmin = user.isEmailVerified && email.equals(OWNER_ADMIN_EMAIL, ignoreCase = true)
+        key(uid) {
+            val vm: KadriViewModel = viewModel(
+                key = uid,
+                factory = viewModelFactory {
+                    initializer {
+                        val app = checkNotNull(this[APPLICATION_KEY])
+                        val dbId = app.getString(R.string.firestore_database_id)
+                        val firestore = FirebaseFirestore.getInstance(dbId)
+                        val roomDb = KadriDatabase.getDatabase(app)
+                        KadriViewModel(
+                            cloudRepository = KadriFirestoreRepository(firestore),
+                            localCartRepository = KadriRepository(roomDb.kadriDao()),
+                            currentUserId = uid,
+                            currentUserEmail = email,
+                            isAdmin = isAdmin
+                        )
+                    }
+                }
+            )
+            KadriChickenApp(viewModel = vm)
         }
     }
 }
@@ -99,6 +165,8 @@ private val navItems = listOf(
 
 @Composable
 private fun KadriChickenApp(viewModel: KadriViewModel) {
+    val context = LocalContext.current
+    val credentialManager = remember(context) { CredentialManager.create(context) }
     val products by viewModel.products.collectAsStateWithLifecycle()
     val cartItems by viewModel.cartItems.collectAsStateWithLifecycle()
     val orders by viewModel.orders.collectAsStateWithLifecycle()
@@ -108,7 +176,9 @@ private fun KadriChickenApp(viewModel: KadriViewModel) {
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedArea by viewModel.selectedArea.collectAsStateWithLifecycle()
     val lastPlacedOrder by viewModel.lastPlacedOrder.collectAsStateWithLifecycle()
-    val adminUnlocked by viewModel.adminUnlocked.collectAsStateWithLifecycle()
+
+    val productsState by viewModel.productsState.collectAsStateWithLifecycle()
+    val ordersState by viewModel.ordersState.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -117,6 +187,16 @@ private fun KadriChickenApp(viewModel: KadriViewModel) {
         viewModel.events.collect { msg ->
             snackbarHostState.showSnackbar(msg)
         }
+    }
+
+    LaunchedEffect(productsState) {
+        val err = productsState as? CloudUiState.Error ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar("Catalog sync issue: ${err.message}")
+    }
+
+    LaunchedEffect(ordersState) {
+        val err = ordersState as? CloudUiState.Error ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar("Orders sync issue: ${err.message}")
     }
 
     if (selectedDestination != AppDestination.SHOP) {
@@ -147,7 +227,7 @@ private fun KadriChickenApp(viewModel: KadriViewModel) {
                             val selected = selectedDestination == item.destination
                             val badgeCount = when (item.destination) {
                                 AppDestination.CART -> cartCount
-                                AppDestination.ADMIN -> pendingOrderCount
+                                AppDestination.ADMIN -> if (viewModel.isAdmin) pendingOrderCount else 0
                                 else -> 0
                             }
                             NavigationBarItem(
@@ -189,7 +269,7 @@ private fun KadriChickenApp(viewModel: KadriViewModel) {
                             val selected = selectedDestination == item.destination
                             val badgeCount = when (item.destination) {
                                 AppDestination.CART -> cartCount
-                                AppDestination.ADMIN -> pendingOrderCount
+                                AppDestination.ADMIN -> if (viewModel.isAdmin) pendingOrderCount else 0
                                 else -> 0
                             }
                             NavigationRailItem(
@@ -273,26 +353,106 @@ private fun KadriChickenApp(viewModel: KadriViewModel) {
                             modifier = contentModifier
                         )
 
-                        AppDestination.ADMIN -> AdminScreen(
-                            products = products,
-                            orders = orders,
-                            settings = settings,
-                            adminUnlocked = adminUnlocked,
-                            onUnlock = viewModel::unlockAdmin,
-                            onLock = viewModel::lockAdmin,
-                            onSaveBulkRates = viewModel::saveAllRates,
-                            onSaveSingleRate = viewModel::saveSingleRate,
-                            onToggleAvailability = viewModel::toggleProductAvailability,
-                            onSaveProduct = viewModel::saveProduct,
-                            onDeleteProduct = viewModel::deleteProduct,
-                            onUpdateOrderStatus = viewModel::updateOrderStatus,
-                            onToggleOrderPayment = viewModel::toggleOrderPaymentStatus,
-                            onSaveOrderNotes = viewModel::updateOrderAdminNotes,
-                            onDeleteOrder = viewModel::deleteOrder,
-                            onSaveSettings = viewModel::saveShopSettings,
-                            modifier = contentModifier
-                        )
+                        AppDestination.ADMIN -> {
+                            if (viewModel.isAdmin) {
+                                AdminScreen(
+                                    products = products,
+                                    orders = orders,
+                                    settings = settings,
+                                    adminUnlocked = true,
+                                    onUnlock = { true },
+                                    onLock = {
+                                        signOutUser(credentialManager, scope)
+                                    },
+                                    onSaveBulkRates = viewModel::saveAllRates,
+                                    onSaveSingleRate = viewModel::saveSingleRate,
+                                    onToggleAvailability = viewModel::toggleProductAvailability,
+                                    onSaveProduct = viewModel::saveProduct,
+                                    onDeleteProduct = viewModel::deleteProduct,
+                                    onUpdateOrderStatus = viewModel::updateOrderStatus,
+                                    onToggleOrderPayment = viewModel::toggleOrderPaymentStatus,
+                                    onSaveOrderNotes = viewModel::updateOrderAdminNotes,
+                                    onDeleteOrder = viewModel::deleteOrder,
+                                    onSaveSettings = viewModel::saveShopSettings,
+                                    onInitializeCatalog = viewModel::initializeStoreCatalog,
+                                    modifier = contentModifier
+                                )
+                            } else {
+                                CustomerAccountPanel(
+                                    email = viewModel.currentUserEmail,
+                                    onSignOut = { signOutUser(credentialManager, scope) },
+                                    modifier = contentModifier
+                                )
+                            }
+                        }
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CustomerAccountPanel(
+    email: String,
+    onSignOut: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.CloudDone,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.size(44.dp)
+                )
+                Text("Connected Online", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    text = "Signed in as $email",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(
+                        text = "Admin controls are restricted to the shop owner account.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                OutlinedButton(
+                    onClick = onSignOut,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.Rounded.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Sign Out")
                 }
             }
         }

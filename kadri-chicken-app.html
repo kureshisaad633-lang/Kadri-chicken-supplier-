@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#92151B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kadri Chicken" />
+  <title>KADRI CHICKEN SUPPLIER — Fresh Halal Delivery Ahmedabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #92151B;
+      --crimson-dark: #6E0E13;
+      --crimson-soft: #FFDAD6;
+      --on-crimson-soft: #410004;
+      --saffron: #C07414;
+      --saffron-soft: #FFEBCC;
+      --on-saffron-soft: #3E2200;
+      --gold: #E5A94C;
+      --cream-seal: #F7E7CE;
+      --green: #1A6B3A;
+      --green-soft: #C9F0D4;
+      --on-green-soft: #00210E;
+      --blue: #1A5F9C;
+      --blue-soft: #D6E9FF;
+      --purple: #633B9B;
+      --purple-soft: #EDE0FF;
+      --danger: #BA1A1A;
+      --danger-soft: #FFDAD6;
+      --bg: #FBF7F1;
+      --surface: #FFFFFF;
+      --surface-low: #F5EFE6;
+      --surface-mid: #EDE4D7;
+      --ink: #211A16;
+      --muted: #6B5D54;
+      --line: #E6DACB;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(33, 26, 22, 0.06);
+      --shadow-lg: 0 12px 32px rgba(33, 26, 22, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      background: var(--surface-mid);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(33, 26, 22, 0.12);
+    }
+
+    .app-content {
+      flex: 1;
+      padding: 12px 14px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-seal {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(146, 21, 27, 0.25);
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--crimson);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .area-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      max-width: 145px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    /* Hero Banner */
+    .hero {
+      border-radius: 22px;
+      background: linear-gradient(125deg, #3D070A 0%, #7C1016 58%, #A54319 100%);
+      color: #fff;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(146, 21, 27, 0.24);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -36px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 169, 76, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-gold { background: var(--gold); color: #2B1800; }
+    .badge-glass { background: rgba(247, 231, 206, 0.22); color: var(--cream-seal); }
+    .badge-green { background: var(--green-soft); color: var(--on-green-soft); }
+    .badge-green-solid { background: var(--green); color: #fff; }
+    .badge-saffron { background: var(--saffron-soft); color: var(--on-saffron-soft); }
+    .badge-saffron-solid { background: var(--saffron); color: #fff; }
+    .badge-crimson { background: var(--crimson-soft); color: var(--crimson); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-neutral { background: var(--surface-mid); color: var(--ink); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.12;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 12.5px;
+      color: rgba(247, 231, 206, 0.92);
+      max-width: 88%;
+    }
+
+    /* Delivery Window Strip */
+    .delivery-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 235, 204, 0.78);
+      border: 1px solid rgba(192, 116, 20, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .delivery-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--saffron);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+
+    .delivery-text { flex: 1; min-width: 0; }
+    .delivery-text strong { display: block; font-size: 13px; color: var(--on-saffron-soft); }
+    .delivery-text span { font-size: 12px; font-weight: 600; color: rgba(62, 34, 0, 0.88); }
+
+    /* Live Rates Strip */
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-meta { font-size: 11px; color: var(--muted); }
+
+    .h-scroll {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .rate-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 12px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .rate-chip:active { transform: scale(0.97); }
+    .rate-chip-name { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .rate-chip-price { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 800; color: var(--crimson); }
+
+    /* Custom Order Banner */
+    .custom-banner {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(255, 218, 214, 0.56);
+      border: 1px solid rgba(146, 21, 27, 0.24);
+      border-radius: 16px;
+      padding: 12px 13px;
+      cursor: pointer;
+    }
+
+    .custom-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--crimson);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Inputs & Buttons */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--crimson); }
+    .textarea { resize: vertical; min-height: 64px; }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field { display: flex; flex-direction: column; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 13px;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: var(--crimson-dark); }
+    .btn-soft { background: var(--surface-low); color: var(--crimson); border: 1px solid var(--line); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { min-height: 36px; padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    /* Chips */
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .chip.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .chip.active-gold {
+      background: var(--saffron-soft);
+      border-color: var(--saffron);
+      color: var(--on-saffron-soft);
+    }
+
+    /* Product Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .product-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+    }
+    .product-card.out { opacity: 0.6; }
+
+    .product-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 36px;
+    }
+    .thumb-curry { background: linear-gradient(135deg, #FFE4DC, #F4B9A8); }
+    .thumb-boneless { background: linear-gradient(135deg, #FBF0EC, #EED2C9); }
+    .thumb-wings { background: linear-gradient(135deg, #FFEAD1, #F5C792); }
+    .thumb-hero { background: linear-gradient(135deg, #6D1419, #B14526); }
+
+    .product-thumb .badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 9.5px;
+      padding: 2px 6px;
+    }
+
+    .out-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.58);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .product-info { flex: 1; min-width: 0; }
+    .product-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .product-desc {
+      font-size: 12px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-big {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 16.5px;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+    .price-sub { font-size: 11px; color: var(--muted); }
+
+    /* Floating Cart Pill */
+    .floating-cart {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 74px;
+      width: calc(min(520px, 100%) - 24px);
+      background: var(--crimson);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      z-index: 30;
+      border: none;
+      text-align: left;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: min(520px, 100%);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-pill {
+      padding: 3px 16px;
+      border-radius: 999px;
+      font-size: 18px;
+      line-height: 1.25;
+      transition: background 0.15s;
+    }
+
+    .nav-btn.active { color: var(--crimson); }
+    .nav-btn.active .nav-pill { background: var(--crimson-soft); }
+
+    .nav-badge {
+      position: absolute;
+      top: 2px;
+      right: calc(50% - 22px);
+      background: var(--crimson);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 18, 16, 0.54);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 16px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+      margin: 0 auto 2px;
+    }
+
+    .wrap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .kpi-card {
+      border-radius: 12px;
+      padding: 8px 9px;
+      background: var(--surface-low);
+    }
+    .kpi-val {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+      background: rgba(255, 218, 214, 0.25);
+    }
+
+    .divider { height: 1px; background: var(--line); margin: 4px 0; }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-low);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      background: var(--surface-low);
+      cursor: pointer;
+    }
+    .pay-option.active {
+      border-color: var(--crimson);
+      background: rgba(255, 218, 214, 0.42);
+    }
+
+    .upi-box {
+      background: rgba(201, 240, 212, 0.52);
+      border: 1px solid rgba(26, 107, 58, 0.35);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      gap: 8px;
+    }
+
+    .tracker {
+      display: flex;
+      align-items: center;
+      margin: 6px 0 2px;
+    }
+    .tracker-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tracker-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+    .tracker-step.done { color: var(--green); }
+    .tracker-step.done .tracker-dot { background: var(--green); }
+    .tracker-line {
+      flex: 1;
+      height: 3px;
+      background: var(--line);
+      margin-bottom: 14px;
+    }
+    .tracker-line.done { background: var(--green); }
+
+    .empty {
+      text-align: center;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-ico {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--surface-mid);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #211A16;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+      max-width: calc(min(520px, 100%) - 24px);
+      text-align: center;
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -8px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 25px;
+      border-radius: 999px;
+      background: var(--line);
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s;
+      flex-shrink: 0;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.18s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .toggle.on { background: var(--green); }
+    .toggle.on::after { transform: translateX(19px); }
+
+    .hidden { display: none !important; }
+    .text-muted { color: var(--muted); }
+    .text-crimson { color: var(--crimson); }
+    .text-green { color: var(--green); }
+    .text-sm { font-size: 12px; }
+    .fw-bold { font-weight: 700; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-gap { display: flex; align-items: center; gap: 8px; }
+    .error-box { background: var(--danger-soft); color: var(--danger); padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="app-content" id="app"></main>
+
+    <button id="floatingCart" class="floating-cart hidden" onclick="navigate('cart')">
+      <div>
+        <div id="floatingCartTop" class="font-display fw-bold" style="font-size:15px;"></div>
+        <div id="floatingCartSub" style="font-size:11.5px;color:rgba(255,255,255,0.88);"></div>
+      </div>
+      <div style="font-weight:800;font-size:13.5px;color:var(--gold);">Checkout →</div>
+    </button>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-nav="shop" onclick="navigate('shop')">
+        <span class="nav-pill">🏪</span><span>Shop</span>
+      </button>
+      <button class="nav-btn" data-nav="cart" onclick="navigate('cart')">
+        <span class="nav-pill">🛒</span><span>Cart</span>
+        <span id="cartBadge" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-btn" data-nav="orders" onclick="navigate('orders')">
+        <span class="nav-pill">📦</span><span>Orders</span>
+      </button>
+      <button class="nav-btn" data-nav="admin" onclick="navigate('admin')">
+        <span class="nav-pill">⚙️</span><span>Admin</span>
+        <span id="adminBadge" class="nav-badge hidden">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script>
+    const STORAGE_KEY = "kadri_chicken_supplier_v1";
+
+    const AHMEDABAD_AREAS = [
+      "Navrangpura","Satellite","Prahlad Nagar","Bopal","South Bopal","Vastrapur",
+      "Bodakdev","Thaltej","SG Highway","Maninagar","Paldi","Vasna","Juhapura",
+      "Sarkhej","Shahpur","Jamalpur","Kalupur","Ellisbridge","Ashram Road","CG Road",
+      "Naranpura","Memnagar","Gota","Chandkheda","Sabarmati","Ranip","Naroda",
+      "Nikol","Isanpur","Vatva","Danilimda","Behrampura","Kankaria","Ambawadi",
+      "All Ahmedabad (Custom Area)"
+    ];
+
+    const CATEGORIES = ["All", "Curry Cuts", "Boneless", "Legs & Wings", "Whole Bird", "Specials"];
+    const EDIT_CATEGORIES = ["Curry Cuts", "Boneless", "Legs & Wings", "Whole Bird", "Specials"];
+    const CUT_STYLES = [
+      "Medium Curry Cut","Small Pieces","Biryani Large Cut",
+      "Skinless","With Skin","Whole Cleaned","Boneless Cubes","Keema Fine"
+    ];
+    const DELIVERY_SLOTS = [
+      "Anytime (1:00 PM – 5:00 PM)","1:00 PM – 2:30 PM","2:30 PM – 4:00 PM","4:00 PM – 5:00 PM"
+    ];
+    const ORDER_STATUSES = [
+      { code: "PENDING", label: "Pending" },
+      { code: "CONFIRMED", label: "Confirmed" },
+      { code: "PREPARING", label: "Preparing" },
+      { code: "OUT_FOR_DELIVERY", label: "On the Way" },
+      { code: "DELIVERED", label: "Delivered" },
+      { code: "CANCELLED", label: "Cancelled" }
+    ];
+
+    const IMAGE_PRESETS = {
+      curry: { label: "Curry Cut", emoji: "🍗", cls: "thumb-curry" },
+      boneless: { label: "Boneless / Fillet", emoji: "🥩", cls: "thumb-boneless" },
+      wings: { label: "Drumsticks / Wings", emoji: "🍖", cls: "thumb-wings" },
+      hero: { label: "Whole / Mixed", emoji: "🐓", cls: "thumb-hero" }
+    };
+
+    const DEFAULT_STATE = {
+      products: [
+        { id: 1, name: "Fresh Skinless Curry Cut", category: "Curry Cuts", desc: "Farm-fresh tender bone-in pieces cleaned and cut for daily gravies & handi.", ratePerKg: 240, imageKey: "curry", defaultCut: "Medium Curry Cut", minWeight: 250, available: true, isCustom: false, tag: "Bestseller" },
+        { id: 2, name: "Boneless Chicken Breast", category: "Boneless", desc: "Lean, fat-trimmed pure breast fillets ideal for grilling, curries, and meal prep.", ratePerKg: 340, imageKey: "boneless", defaultCut: "Boneless Cubes", minWeight: 250, available: true, isCustom: false, tag: "High Protein" },
+        { id: 3, name: "Chicken Drumsticks (Tangdi)", category: "Legs & Wings", desc: "Meaty, juicy lower leg pieces cleaned spotless for tandoori, fry & biryani.", ratePerKg: 290, imageKey: "wings", defaultCut: "Skinless", minWeight: 250, available: true, isCustom: false, tag: "Juicy Cut" },
+        { id: 4, name: "Whole Chicken (Skinless)", category: "Whole Bird", desc: "Fresh whole bird neatly dressed & cleaned. Choose custom cut or whole roast.", ratePerKg: 220, imageKey: "hero", defaultCut: "Whole Cleaned", minWeight: 500, available: true, isCustom: false, tag: "Daily Rate" },
+        { id: 5, name: "Chicken Biryani Special Cut", category: "Curry Cuts", desc: "Generous bone-in leg & thigh pieces tailored to stay succulent during dum cooking.", ratePerKg: 260, imageKey: "curry", defaultCut: "Biryani Large Cut", minWeight: 500, available: true, isCustom: false, tag: "Ahmedabad Fav" },
+        { id: 6, name: "Chicken Wings & Lollipops", category: "Legs & Wings", desc: "Crispy-ready wingettes & drumettes trimmed fresh for starters and party platters.", ratePerKg: 270, imageKey: "wings", defaultCut: "With Skin", minWeight: 250, available: true, isCustom: false, tag: "Party Hit" },
+        { id: 7, name: "Boneless Tikka Cubes", category: "Boneless", desc: "Evenly diced boneless thigh & breast blend that stays tender on skewers.", ratePerKg: 350, imageKey: "boneless", defaultCut: "Boneless Cubes", minWeight: 250, available: true, isCustom: false, tag: "Tender" },
+        { id: 8, name: "Fresh Chicken Keema (Mince)", category: "Specials", desc: "Double-minced hygienic boneless chicken for kebabs, samosas, and keema pav.", ratePerKg: 360, imageKey: "boneless", defaultCut: "Keema Fine", minWeight: 250, available: true, isCustom: false, tag: "Fresh Mince" },
+        { id: 9, name: "Chicken Curry Cut (With Skin)", category: "Curry Cuts", desc: "Classic rich-flavour pieces with clean trimmed skin for roast & rich masalas.", ratePerKg: 230, imageKey: "hero", defaultCut: "With Skin", minWeight: 500, available: true, isCustom: false, tag: "Value Rate" },
+        { id: 10, name: "Fresh Liver & Gizzard (Kaleji)", category: "Specials", desc: "Carefully washed, farm-fresh chicken liver and gizzard cleaned on order.", ratePerKg: 210, imageKey: "curry", defaultCut: "Small Pieces", minWeight: 250, available: true, isCustom: false, tag: "Special" }
+      ],
+      cart: [],
+      orders: [],
+      settings: {
+        businessName: "KADRI CHICKEN SUPPLIER",
+        tagline: "Fresh Halal Poultry • Cut to Order",
+        ownerPhone: "9876543210",
+        upiId: "kadrichicken@upi",
+        upiAccountName: "Kadri Chicken Supplier",
+        upiNote: "Please enter the 12-digit UTR reference after paying via UPI.",
+        deliveryWindow: "1:00 PM – 5:00 PM",
+        serviceArea: "All Over Ahmedabad",
+        freeDeliveryAbove: 500,
+        deliveryCharge: 40,
+        dailyRateNotice: "Today's fresh farm rates updated. Same-day delivery across Ahmedabad between 1 PM – 5 PM!",
+        pinLockEnabled: false,
+        adminPin: "1234",
+        ratesUpdatedAt: Date.now()
+      },
+      selectedArea: "Navrangpura"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+    let ui = {
+      screen: "shop",
+      category: "All",
+      search: "",
+      orderFilter: "ALL",
+      adminTab: "orders",
+      adminOrderFilter: "ALL",
+      adminUnlocked: false,
+      lastReceipt: null,
+      draftRates: {}
+    };
+
+    const rupee = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const calcPrice = (rate, grams) => Math.round((Number(rate) * Number(grams)) / 1000);
+    const fmtWeight = (g) => {
+      g = Math.round(g);
+      if (g < 1000) return `${g} g`;
+      const kg = g / 1000;
+      return `${Number.isInteger(kg) ? kg : kg.toFixed(kg * 10 % 1 === 0 ? 1 : 2)} kg`;
+    };
+    const fmtTime = (ms) => new Date(ms).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    let toastTimer = null;
+    function toast(msg) {
+      const root = document.getElementById("toastRoot");
+      root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { root.innerHTML = ""; }, 2600);
+    }
+
+    function logoSvg() {
+      return `
+        <svg viewBox="0 0 100 100" width="32" height="32" aria-label="Kadri Chicken logo">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#F7E7CE" stroke-width="3.5"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#E5A94C" stroke-width="1.8"/>
+          <path d="M36 70c4-14 10-22 20-26 3-1 6-1 9 0l8 5-8 3c2 6-1 14-8 16-4 1-7-2-7-6 0-2 1-4 1-5-5 1-8 6-9 13h-6z" fill="#E5A94C"/>
+          <path d="M40 39c-5-8 0-16 8-13 1-5 7-7 10-1 4-3 9 0 7 6 4 2 4 8-2 9-7 1-16 1-23-1z" fill="#F7E7CE"/>
+          <circle cx="58" cy="40" r="2.3" fill="#92151B"/>
+        </svg>
+      `;
+    }
+
+    function statusBadge(code) {
+      const map = {
+        PENDING: ["badge-saffron", "Pending"],
+        CONFIRMED: ["badge-blue", "Confirmed"],
+        PREPARING: ["badge-purple", "Preparing"],
+        OUT_FOR_DELIVERY: ["badge-crimson", "On the Way"],
+        DELIVERED: ["badge-green", "Delivered"],
+        CANCELLED: ["badge-danger", "Cancelled"]
+      };
+      const [cls, lbl] = map[code] || map.PENDING;
+      return `<span class="badge ${cls}">${lbl}</span>`;
+    }
+
+    function navigate(screen) {
+      ui.screen = screen;
+      if (screen !== "cart") ui.lastReceipt = null;
+      if (screen === "admin") {
+        ui.draftRates = {};
+        state.products.forEach(p => { ui.draftRates[p.id] = p.ratePerKg; });
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function updateChrome() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === ui.screen);
+      });
+      const cartCount = state.cart.length;
+      const cartSubtotal = state.cart.reduce((s, i) => s + calcPrice(i.ratePerKg, i.weightGrams), 0);
+      const pendingCount = state.orders.filter(o => o.status === "PENDING").length;
+
+      const cb = document.getElementById("cartBadge");
+      cb.textContent = cartCount;
+      cb.classList.toggle("hidden", cartCount === 0);
+
+      const ab = document.getElementById("adminBadge");
+      ab.textContent = pendingCount;
+      ab.classList.toggle("hidden", pendingCount === 0);
+
+      const fc = document.getElementById("floatingCart");
+      if (ui.screen === "shop" && cartCount > 0) {
+        fc.classList.remove("hidden");
+        document.getElementById("floatingCartTop").textContent = `${cartCount} item${cartCount > 1 ? "s" : ""} • ${rupee(cartSubtotal)}`;
+        document.getElementById("floatingCartSub").textContent =
+          cartSubtotal >= state.settings.freeDeliveryAbove
+            ? `FREE Ahmedabad delivery (${state.settings.deliveryWindow})`
+            : `Add ${rupee(state.settings.freeDeliveryAbove - cartSubtotal)} more for FREE delivery`;
+      } else {
+        fc.classList.add("hidden");
+      }
+    }
+
+    function renderDeliveryStrip() {
+      const s = state.settings;
+      return `
+        <div class="delivery-strip">
+          <div class="delivery-icon">🚚</div>
+          <div class="delivery-text">
+            <strong>${esc(s.serviceArea)} Delivery Available</strong>
+            <span>🕒 Daily Slot: ${esc(s.deliveryWindow)}</span>
+          </div>
+          <span class="badge badge-green">✓ Halal</span>
+        </div>
+      `;
+    }
+
+    function renderShop() {
+      const s = state.settings;
+      const q = ui.search.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const mc = ui.category === "All" || p.category === ui.category;
+        const mq = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return mc && mq;
+      });
+      const availForRates = state.products.filter(p => p.available).slice(0, 7);
+
+      return `
+        <div class="brand-header">
+          <div class="brand-left">
+            <div class="logo-seal">${logoSvg()}</div>
+            <div style="min-width:0;">
+              <div class="brand-title">${esc(s.businessName)}</div>
+              <div class="brand-sub">${esc(s.tagline)}</div>
+            </div>
+          </div>
+          <button class="area-pill" onclick="openAreaModal()">📍 ${esc(state.selectedArea.split(" (")[0])} ▾</button>
+        </div>
+
+        <section class="hero">
+          <div class="hero-badges">
+            <span class="badge badge-gold">DAILY FRESH STOCK</span>
+            <span class="badge badge-glass">COD & UPI</span>
+            <span class="badge badge-glass">AHMEDABAD</span>
+          </div>
+          <h1>Fresh Chicken,<br/>Cut Your Way.</h1>
+          <p>${esc(s.dailyRateNotice)}</p>
+        </section>
+
+        ${renderDeliveryStrip()}
+
+        <div>
+          <div class="section-row" style="margin-bottom:7px;">
+            <div class="section-title">📈 Today's Live Rates</div>
+            <div class="section-meta">Updated ${fmtTime(s.ratesUpdatedAt)}</div>
+          </div>
+          <div class="h-scroll">
+            ${availForRates.map(p => `
+              <div class="rate-chip" onclick="openWeightModal(${p.id})">
+                <div class="rate-chip-name">${esc(p.name.replace("Fresh ","").replace("Chicken ",""))}</div>
+                <div class="rate-chip-price">${rupee(p.ratePerKg)}/kg</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="custom-banner" onclick="openCustomOrderModal()">
+          <div class="custom-icon">✨</div>
+          <div style="flex:1;min-width:0;">
+            <div class="fw-bold" style="font-size:13.5px;color:var(--on-crimson-soft);">Custom Cut / Special Request</div>
+            <div class="text-sm" style="color:rgba(65,0,4,0.82);">Want exact grams, special marinade cut, or bulk party order?</div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button">Request</button>
+        </div>
+
+        <input class="input" id="searchBox" placeholder="🔍 Search curry cut, boneless, wings, keema..." value="${esc(ui.search)}" oninput="onSearchInput(this.value)" />
+
+        <div class="h-scroll">
+          ${CATEGORIES.map(c => `<button class="chip ${ui.category === c ? "active" : ""}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`).join("")}
+        </div>
+
+        <div class="section-row">
+          <div class="section-title">${ui.category === "All" ? "Fresh Poultry Menu" : esc(ui.category)}</div>
+          <div class="section-meta">${filtered.length} items</div>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="empty">
+            <div class="empty-ico">🔍</div>
+            <h3>No matching cuts found</h3>
+            <p class="text-sm text-muted">Try another search or tap Custom Cut above.</p>
+          </div>
+        ` : filtered.map(p => {
+          const preset = IMAGE_PRESETS[p.imageKey] || IMAGE_PRESETS.curry;
+          return `
+            <div class="card product-card ${p.available ? "" : "out"}" onclick="${p.available ? `openWeightModal(${p.id})` : ""}">
+              <div class="product-thumb ${preset.cls}">
+                <span>${preset.emoji}</span>
+                ${p.available
+                  ? `<span class="badge ${p.isCustom ? "badge-saffron-solid" : "badge-green-solid"}">${esc(p.tag)}</span>`
+                  : `<div class="out-overlay">OUT OF<br/>STOCK</div>`
+                }
+              </div>
+              <div class="product-info">
+                <div class="product-name">${esc(p.name)}</div>
+                <div class="product-desc">${esc(p.desc)}</div>
+                <div class="product-bottom">
+                  <div>
+                    <div class="price-big">${rupee(p.ratePerKg)}/kg</div>
+                    <div class="price-sub">500g: ${rupee(p.ratePerKg / 2)}</div>
+                  </div>
+                  ${p.available ? `
+                    <div class="row-gap" style="gap:5px;">
+                      <button class="btn btn-soft btn-sm" onclick="event.stopPropagation();quickAdd(${p.id})">+ 500g</button>
+                      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openWeightModal(${p.id})">⚖ Weight</button>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderCart() {
+      const s = state.settings;
+      if (ui.lastReceipt) {
+        const o = ui.lastReceipt;
+        const waText = encodeURIComponent(
+          `*NEW ORDER - ${s.businessName}*\nOrder ID: ${o.orderCode}\nName: ${o.customerName}\nPhone: ${o.customerPhone}\nArea: ${o.area}\nAddress: ${o.address}\nSlot: ${o.deliverySlot}\nPayment: ${o.paymentMethod}${o.upiRef ? ` (UTR: ${o.upiRef})` : ""}\n\n*Items:*\n${o.itemsText}\n\nTotal Weight: ${fmtWeight(o.totalWeight)}\n*Grand Total: ${rupee(o.totalAmount)}*`
+        );
+        const ownerDigits = s.ownerPhone.replace(/\D/g, "");
+        const waLink = `https://wa.me/${ownerDigits.length === 10 ? "91" + ownerDigits : ownerDigits}?text=${waText}`;
+        return `
+          <div class="empty" style="padding-top:26px;">
+            <div class="empty-ico" style="background:var(--green-soft);color:var(--green);width:80px;height:80px;font-size:38px;">✓</div>
+            <h1 style="font-size:28px;">Order Placed!</h1>
+            <div class="fw-bold text-crimson" style="font-size:16px;">Order ID: ${esc(o.orderCode)}</div>
+            <p class="text-sm text-muted">Thank you, ${esc(o.customerName)}! Fresh cuts scheduled for <strong>${esc(o.deliverySlot)}</strong>.</p>
+          </div>
+          <div class="card stack">
+            <div class="bill-row"><span class="text-muted">Area</span><strong>${esc(o.area)}</strong></div>
+            <div class="bill-row"><span class="text-muted">Delivery Window</span><strong>${esc(s.deliveryWindow)}</strong></div>
+            <div class="bill-row"><span class="text-muted">Payment</span><strong>${esc(o.paymentMethod)}</strong></div>
+            ${o.paymentMethod === "UPI" ? `<div class="bill-row"><span class="text-muted">UPI ID</span><strong class="text-green">${esc(s.upiId)}</strong></div>` : ""}
+            ${o.upiRef ? `<div class="bill-row"><span class="text-muted">UPI UTR</span><strong>${esc(o.upiRef)}</strong></div>` : ""}
+            <div class="divider"></div>
+            <div class="text-sm" style="white-space:pre-line;">${esc(o.itemsText)}</div>
+            <div class="divider"></div>
+            <div class="bill-row"><span class="text-muted">Total Weight</span><strong>${fmtWeight(o.totalWeight)}</strong></div>
+            <div class="bill-row"><strong style="font-size:16px;">Grand Total</strong><strong class="text-crimson" style="font-size:20px;">${rupee(o.totalAmount)}</strong></div>
+          </div>
+          <a href="${waLink}" target="_blank" class="btn btn-green btn-block" style="text-decoration:none;">💬 Send Order on WhatsApp</a>
+          <div class="grid-2">
+            <button class="btn btn-outline" onclick="ui.lastReceipt=null;navigate('shop')">Order More</button>
+            <button class="btn btn-primary" onclick="ui.lastReceipt=null;navigate('orders')">Track Order</button>
+          </div>
+        `;
+      }
+
+      if (state.cart.length === 0) {
+        return `
+          <div class="empty" style="padding-top:68px;">
+            <div class="empty-ico">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p class="text-sm text-muted">Pick fresh chicken cuts in any custom weight (grams or kg). All over Ahmedabad delivery ${esc(s.deliveryWindow)}.</p>
+            <button class="btn btn-primary" onclick="navigate('shop')">Browse Today's Cuts</button>
+          </div>
+        `;
+      }
+
+      const subtotal = state.cart.reduce((sum, i) => sum + calcPrice(i.ratePerKg, i.weightGrams), 0);
+      const deliveryFee = subtotal >= s.freeDeliveryAbove ? 0 : s.deliveryCharge;
+      const grandTotal = subtotal + deliveryFee;
+      const totalWeight = state.cart.reduce((sum, i) => sum + i.weightGrams, 0);
+      const draft = window.__checkoutDraft || (window.__checkoutDraft = {
+        name: "", phone: "", address: "", slot: DELIVERY_SLOTS[0], payment: "COD", upiRef: ""
+      });
+
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(s.upiId)}&pn=${encodeURIComponent(s.upiAccountName)}&am=${grandTotal}&cu=INR&tn=${encodeURIComponent("Kadri Chicken Order")}`;
+
+      return `
+        <div class="row-between">
+          <div>
+            <h1 style="font-size:24px;">Checkout</h1>
+            <div class="text-sm text-muted">${state.cart.length} item(s) • Total ${fmtWeight(totalWeight)}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="clearCart()">Clear</button>
+        </div>
+
+        ${renderDeliveryStrip()}
+
+        ${state.cart.map(item => {
+          const preset = IMAGE_PRESETS[item.imageKey] || IMAGE_PRESETS.curry;
+          const line = calcPrice(item.ratePerKg, item.weightGrams);
+          return `
+            <div class="card" style="display:flex;gap:10px;align-items:center;">
+              <div class="product-thumb ${preset.cls}" style="width:58px;height:58px;font-size:24px;">${preset.emoji}</div>
+              <div style="flex:1;min-width:0;">
+                <div class="row-gap" style="flex-wrap:wrap;gap:5px;">
+                  <strong style="font-size:13.5px;">${esc(item.name)}</strong>
+                  ${item.isCustom ? `<span class="badge badge-saffron">Custom</span>` : ""}
+                </div>
+                <div class="text-sm text-muted">${rupee(item.ratePerKg)}/kg • ${esc(item.cutStyle)}</div>
+                ${item.notes ? `<div class="text-sm" style="color:var(--saffron);">Note: ${esc(item.notes)}</div>` : ""}
+                <div class="row-between" style="margin-top:6px;">
+                  <div class="stepper">
+                    <button class="step-btn" style="width:32px;height:32px;" onclick="changeCartWeight(${item.id}, -250)">−</button>
+                    <strong style="font-size:13px;min-width:56px;text-align:center;">${fmtWeight(item.weightGrams)}</strong>
+                    <button class="step-btn" style="width:32px;height:32px;" onclick="changeCartWeight(${item.id}, 250)">+</button>
+                  </div>
+                  <div class="row-gap">
+                    <strong class="text-crimson font-display" style="font-size:16px;">${rupee(line)}</strong>
+                    <button class="step-btn" style="width:32px;height:32px;color:var(--danger);" onclick="removeCartItem(${item.id})">🗑</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+
+        <div class="card stack">
+          <div class="section-title">Delivery Details (Ahmedabad)</div>
+          <div class="field">
+            <label class="field-label">Full Name *</label>
+            <input class="input" value="${esc(draft.name)}" oninput="window.__checkoutDraft.name=this.value" placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label class="field-label">Mobile Number *</label>
+            <input class="input" type="tel" maxlength="10" value="${esc(draft.phone)}" oninput="window.__checkoutDraft.phone=this.value.replace(/\\D/g,'');this.value=window.__checkoutDraft.phone" placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label class="field-label">Ahmedabad Area *</label>
+            <select class="select" onchange="state.selectedArea=this.value;saveState();">
+              ${AHMEDABAD_AREAS.map(a => `<option value="${esc(a)}" ${state.selectedArea === a ? "selected" : ""}>${esc(a)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">House/Flat No., Society, Landmark *</label>
+            <textarea class="textarea" oninput="window.__checkoutDraft.address=this.value" placeholder="e.g., B-204, Royal Residency, Near Main Cross Road">${esc(draft.address)}</textarea>
+          </div>
+          <div class="field">
+            <label class="field-label">Preferred Delivery Slot (${esc(s.deliveryWindow)})</label>
+            <div class="wrap-row">
+              ${DELIVERY_SLOTS.map(slot => `<button type="button" class="chip ${draft.slot === slot ? "active" : ""}" onclick="window.__checkoutDraft.slot='${esc(slot)}';render()">${esc(slot)}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div class="section-title">Payment Method</div>
+          <div class="pay-option ${draft.payment === "COD" ? "active" : ""}" onclick="window.__checkoutDraft.payment='COD';render()">
+            <span style="font-size:22px;">💵</span>
+            <div style="flex:1;">
+              <strong>Cash on Delivery</strong>
+              <div class="text-sm text-muted">Pay cash at your doorstep (1 PM – 5 PM)</div>
+            </div>
+            <strong>${draft.payment === "COD" ? "●" : "○"}</strong>
+          </div>
+          <div class="pay-option ${draft.payment === "UPI" ? "active" : ""}" onclick="window.__checkoutDraft.payment='UPI';render()">
+            <span style="font-size:22px;">📱</span>
+            <div style="flex:1;">
+              <strong>UPI Payment</strong>
+              <div class="text-sm text-muted">Pay directly to Kadri Chicken UPI account</div>
+            </div>
+            <strong>${draft.payment === "UPI" ? "●" : "○"}</strong>
+          </div>
+          ${draft.payment === "UPI" ? `
+            <div class="upi-box">
+              <strong style="font-size:13px;color:var(--on-green-soft);">Pay to Kadri Chicken UPI Account</strong>
+              <div class="row-between">
+                <div>
+                  <div class="font-display fw-bold text-green" style="font-size:17px;">${esc(s.upiId)}</div>
+                  <div class="text-sm" style="color:var(--on-green-soft);">Name: ${esc(s.upiAccountName)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="copyText('${esc(s.upiId)}','UPI ID copied!')">📋 Copy</button>
+              </div>
+              <a href="${upiUrl}" class="btn btn-green btn-sm btn-block" style="text-decoration:none;">Open UPI App to Pay ${rupee(grandTotal)}</a>
+              <div class="field">
+                <label class="field-label" style="color:var(--on-green-soft);">UPI Transaction ID / UTR (Optional)</label>
+                <input class="input" value="${esc(draft.upiRef)}" oninput="window.__checkoutDraft.upiRef=this.value" placeholder="12-digit UTR after completing payment" />
+              </div>
+              <div class="text-sm" style="color:var(--on-green-soft);">${esc(s.upiNote)}</div>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="card stack">
+          <div class="section-title">Order Summary</div>
+          <div class="bill-row"><span class="text-muted">Subtotal (${fmtWeight(totalWeight)})</span><strong>${rupee(subtotal)}</strong></div>
+          <div class="bill-row"><span class="text-muted">Ahmedabad Delivery</span><strong class="${deliveryFee === 0 ? "text-green" : ""}">${deliveryFee === 0 ? "FREE" : rupee(deliveryFee)}</strong></div>
+          ${deliveryFee > 0 ? `<div class="text-sm text-muted">Free delivery on orders ${rupee(s.freeDeliveryAbove)} and above.</div>` : ""}
+          <div class="divider"></div>
+          <div class="bill-row"><strong style="font-size:16px;">Grand Total</strong><strong class="text-crimson font-display" style="font-size:22px;">${rupee(grandTotal)}</strong></div>
+        </div>
+
+        <div id="checkoutError"></div>
+        <button class="btn btn-primary btn-block" style="min-height:52px;font-size:15px;" onclick="placeOrder()">
+          🚚 Place Order • ${rupee(grandTotal)} (${draft.payment})
+        </button>
+      `;
+    }
+
+    function renderOrders() {
+      const list = ui.orderFilter === "ALL" ? state.orders : state.orders.filter(o => o.status === ui.orderFilter);
+      const steps = ["PENDING","CONFIRMED","PREPARING","OUT_FOR_DELIVERY","DELIVERED"];
+
+      return `
+        <div>
+          <h1 style="font-size:24px;">My Orders</h1>
+          <div class="text-sm text-muted">Ahmedabad daily delivery • ${esc(state.settings.deliveryWindow)}</div>
+        </div>
+        <div class="h-scroll">
+          <button class="chip ${ui.orderFilter === "ALL" ? "active" : ""}" onclick="ui.orderFilter='ALL';render()">All</button>
+          ${ORDER_STATUSES.map(st => `<button class="chip ${ui.orderFilter === st.code ? "active" : ""}" onclick="ui.orderFilter='${st.code}';render()">${st.label}</button>`).join("")}
+        </div>
+        ${list.length === 0 ? `
+          <div class="empty" style="padding-top:46px;">
+            <div class="empty-ico">📦</div>
+            <h3>${state.orders.length === 0 ? "No orders yet" : "No orders in this status"}</h3>
+            <p class="text-sm text-muted">Place your first fresh chicken order with custom weights and COD or UPI checkout.</p>
+            ${state.orders.length === 0 ? `<button class="btn btn-primary" onclick="navigate('shop')">Shop Fresh Chicken</button>` : ""}
+          </div>
+        ` : list.map(o => {
+          const activeIdx = steps.indexOf(o.status);
+          return `
+            <div class="card stack">
+              <div class="row-between">
+                <div>
+                  <strong class="text-crimson font-display" style="font-size:16px;">${esc(o.orderCode)}</strong>
+                  <div class="text-sm text-muted">${fmtTime(o.createdAt)}</div>
+                </div>
+                ${statusBadge(o.status)}
+              </div>
+              ${o.status !== "CANCELLED" ? `
+                <div class="tracker">
+                  ${steps.map((st, idx) => `
+                    <div class="tracker-step ${idx <= activeIdx ? "done" : ""}">
+                      <div class="tracker-dot"></div>
+                      <span>${["Pend","Conf","Prep","Way","Done"][idx]}</span>
+                    </div>
+                    ${idx < steps.length - 1 ? `<div class="tracker-line ${idx < activeIdx ? "done" : ""}"></div>` : ""}
+                  `).join("")}
+                </div>
+              ` : ""}
+              <div class="text-sm" style="white-space:pre-line;">${esc(o.itemsText)}</div>
+              <div class="divider"></div>
+              <div class="row-between">
+                <div>
+                  <div class="text-sm text-muted">${esc(o.area)} • ${esc(o.deliverySlot)}</div>
+                  <div class="wrap-row" style="margin-top:4px;">
+                    <span class="badge badge-neutral">${esc(o.paymentMethod)}</span>
+                    <span class="badge ${o.paymentStatus === "Paid" ? "badge-green" : "badge-saffron"}">Payment: ${esc(o.paymentStatus)}</span>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <strong class="text-crimson font-display" style="font-size:18px;">${rupee(o.totalAmount)}</strong>
+                  <div class="text-sm text-muted">${fmtWeight(o.totalWeight)}</div>
+                </div>
+              </div>
+              ${o.adminNotes ? `<div class="text-sm" style="color:var(--saffron);"><strong>Shop update:</strong> ${esc(o.adminNotes)}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderAdmin() {
+      const s = state.settings;
+      if (s.pinLockEnabled && !ui.adminUnlocked) {
+        return `
+          <div class="card stack" style="margin-top:48px;text-align:center;padding:24px;">
+            <div class="empty-ico" style="margin:0 auto;background:var(--crimson-soft);color:var(--crimson);">🔒</div>
+            <h2>Owner Admin Access</h2>
+            <p class="text-sm text-muted">Enter your Admin PIN to manage orders, daily rates, and UPI account settings.</p>
+            <input class="input" id="adminPinInput" type="password" inputmode="numeric" placeholder="Enter PIN" style="text-align:center;font-size:18px;letter-spacing:4px;" />
+            <div id="pinErr"></div>
+            <button class="btn btn-primary btn-block" onclick="unlockAdmin()">🔓 Unlock Admin Panel</button>
+          </div>
+        `;
+      }
+
+      const pending = state.orders.filter(o => o.status === "PENDING").length;
+      const revenue = state.orders.filter(o => o.status !== "CANCELLED").reduce((sum, o) => sum + o.totalAmount, 0);
+
+      let body = "";
+      if (ui.adminTab === "orders") {
+        const list = ui.adminOrderFilter === "ALL" ? state.orders : state.orders.filter(o => o.status === ui.adminOrderFilter);
+        body = `
+          <div class="h-scroll">
+            <button class="chip ${ui.adminOrderFilter === "ALL" ? "active" : ""}" onclick="ui.adminOrderFilter='ALL';render()">All</button>
+            ${ORDER_STATUSES.map(st => `<button class="chip ${ui.adminOrderFilter === st.code ? "active" : ""}" onclick="ui.adminOrderFilter='${st.code}';render()">${st.label}</button>`).join("")}
+          </div>
+          ${list.length === 0 ? `
+            <div class="empty"><div class="empty-ico">📋</div><h3>No orders to manage</h3><p class="text-sm text-muted">Customer orders will appear here for confirmation, packing, and delivery.</p></div>
+          ` : list.map(o => {
+            const nextMap = {
+              PENDING: ["CONFIRMED", "Confirm Order"],
+              CONFIRMED: ["PREPARING", "Start Preparing"],
+              PREPARING: ["OUT_FOR_DELIVERY", "Dispatch (1–5 PM)"],
+              OUT_FOR_DELIVERY: ["DELIVERED", "Mark Delivered"]
+            };
+            const next = nextMap[o.status];
+            return `
+              <div class="card stack" style="gap:7px;">
+                <div class="row-between">
+                  <strong>${esc(o.orderCode)} • ${esc(o.customerName)}</strong>
+                  ${statusBadge(o.status)}
+                </div>
+                <div class="text-sm text-muted">${esc(o.area)} • ${esc(o.customerPhone)} • ${esc(o.deliverySlot)}</div>
+                <div class="row-between">
+                  <div class="wrap-row">
+                    <span class="badge ${o.paymentStatus === "Paid" ? "badge-green" : "badge-saffron"}">${esc(o.paymentMethod)} • ${esc(o.paymentStatus)}</span>
+                    <span class="badge badge-neutral">${fmtWeight(o.totalWeight)}</span>
+                  </div>
+                  <strong class="text-crimson font-display" style="font-size:17px;">${rupee(o.totalAmount)}</strong>
+                </div>
+                <div class="row-between" style="justify-content:flex-end;">
+                  <button class="btn btn-soft btn-sm" onclick="openAdminOrderModal(${o.id})">Details</button>
+                  ${next ? `<button class="btn btn-primary btn-sm" onclick="setOrderStatus(${o.id},'${next[0]}')">${next[1]}</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      } else if (ui.adminTab === "rates") {
+        body = `
+          <div class="delivery-strip" style="justify-content:space-between;">
+            <div>
+              <strong style="font-size:13px;color:var(--on-saffron-soft);">Daily Rate Board</strong>
+              <div class="text-sm" style="color:var(--on-saffron-soft);">Updated: ${fmtTime(s.ratesUpdatedAt)}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="publishAllRates()">Publish All</button>
+          </div>
+          ${state.products.map(p => {
+            const val = ui.draftRates[p.id] ?? p.ratePerKg;
+            return `
+              <div class="card stack" style="gap:8px;">
+                <div class="row-between">
+                  <div style="min-width:0;">
+                    <strong style="font-size:14px;">${esc(p.name)}</strong>
+                    <div class="text-sm text-muted">${esc(p.category)}</div>
+                  </div>
+                  <button class="toggle ${p.available ? "on" : ""}" onclick="toggleAvailability(${p.id})" aria-label="Toggle stock"></button>
+                </div>
+                <div class="row-gap">
+                  <button class="step-btn" onclick="bumpDraftRate(${p.id},-10)">−</button>
+                  <input class="input" type="number" id="rate_${p.id}" value="${val}" oninput="ui.draftRates[${p.id}]=parseInt(this.value)||0" style="text-align:center;font-weight:700;" />
+                  <button class="step-btn" onclick="bumpDraftRate(${p.id},10)">+</button>
+                  <button class="btn btn-green btn-sm" onclick="saveSingleRate(${p.id})">Save</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      } else if (ui.adminTab === "products") {
+        body = `
+          <button class="btn btn-primary btn-block" onclick="openProductModal(null)">+ Add Custom Product</button>
+          ${state.products.map(p => `
+            <div class="card row-between">
+              <div style="min-width:0;flex:1;">
+                <div class="row-gap" style="gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:14px;">${esc(p.name)}</strong>
+                  ${p.isCustom ? `<span class="badge badge-saffron">Custom</span>` : ""}
+                </div>
+                <div class="text-sm text-muted">${rupee(p.ratePerKg)}/kg • ${esc(p.category)} • Min ${p.minWeight}g</div>
+              </div>
+              <div class="row-gap">
+                <button class="toggle ${p.available ? "on" : ""}" onclick="toggleAvailability(${p.id})"></button>
+                <button class="step-btn" onclick="openProductModal(${p.id})">✏️</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (ui.adminTab === "settings") {
+        body = `
+          <div class="card stack">
+            <div class="section-title">UPI Account & Payments</div>
+            <div class="field"><label class="field-label">Shop UPI ID</label><input class="input" id="set_upiId" value="${esc(s.upiId)}" /></div>
+            <div class="field"><label class="field-label">UPI Account Holder Name</label><input class="input" id="set_upiName" value="${esc(s.upiAccountName)}" /></div>
+            <div class="field"><label class="field-label">Payment Note</label><input class="input" id="set_upiNote" value="${esc(s.upiNote)}" /></div>
+          </div>
+          <div class="card stack">
+            <div class="section-title">Business & Ahmedabad Delivery</div>
+            <div class="field"><label class="field-label">Business Name</label><input class="input" id="set_bizName" value="${esc(s.businessName)}" /></div>
+            <div class="field"><label class="field-label">Tagline</label><input class="input" id="set_tagline" value="${esc(s.tagline)}" /></div>
+            <div class="field"><label class="field-label">Owner Phone / WhatsApp</label><input class="input" id="set_phone" value="${esc(s.ownerPhone)}" /></div>
+            <div class="field"><label class="field-label">Delivery Coverage</label><input class="input" id="set_area" value="${esc(s.serviceArea)}" /></div>
+            <div class="field"><label class="field-label">Delivery Time Window</label><input class="input" id="set_window" value="${esc(s.deliveryWindow)}" /></div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Delivery Fee (₹)</label><input class="input" type="number" id="set_fee" value="${s.deliveryCharge}" /></div>
+              <div class="field"><label class="field-label">Free Above (₹)</label><input class="input" type="number" id="set_freeAbove" value="${s.freeDeliveryAbove}" /></div>
+            </div>
+            <div class="field"><label class="field-label">Daily Banner Message</label><textarea class="textarea" id="set_notice">${esc(s.dailyRateNotice)}</textarea></div>
+          </div>
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <strong>Admin PIN Protection</strong>
+                <div class="text-sm text-muted">Lock Admin tab with a PIN (default 1234)</div>
+              </div>
+              <button class="toggle ${s.pinLockEnabled ? "on" : ""}" id="set_pinToggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="field"><label class="field-label">Admin PIN</label><input class="input" type="password" inputmode="numeric" id="set_pin" value="${esc(s.adminPin)}" /></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="saveSettings()">💾 Save Shop & UPI Settings</button>
+          <div class="text-sm text-muted" style="text-align:center;">Note: Data is saved in this browser/device storage.</div>
+        `;
+      }
+
+      return `
+        <div class="row-between">
+          <div>
+            <h1 style="font-size:23px;">Admin Panel</h1>
+            <div class="text-sm text-muted">Manage orders, daily rates, custom products & UPI</div>
+          </div>
+          ${s.pinLockEnabled ? `<button class="btn btn-soft btn-sm" onclick="ui.adminUnlocked=false;render()">🔒 Lock</button>` : ""}
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-val">${state.orders.length}</div><div class="kpi-lbl">Orders</div></div>
+          <div class="kpi-card" style="background:var(--saffron-soft);"><div class="kpi-val">${pending}</div><div class="kpi-lbl">Pending</div></div>
+          <div class="kpi-card" style="background:var(--green-soft);"><div class="kpi-val">${rupee(revenue)}</div><div class="kpi-lbl">Revenue</div></div>
+          <div class="kpi-card"><div class="kpi-val">${state.products.length}</div><div class="kpi-lbl">Items</div></div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn ${ui.adminTab === "orders" ? "active" : ""}" onclick="ui.adminTab='orders';render()">Orders</button>
+          <button class="tab-btn ${ui.adminTab === "rates" ? "active" : ""}" onclick="ui.adminTab='rates';ui.draftRates={};state.products.forEach(p=>ui.draftRates[p.id]=p.ratePerKg);render()">Rates</button>
+          <button class="tab-btn ${ui.adminTab === "products" ? "active" : ""}" onclick="ui.adminTab='products';render()">Products</button>
+          <button class="tab-btn ${ui.adminTab === "settings" ? "active" : ""}" onclick="ui.adminTab='settings';render()">Settings</button>
+        </div>
+        ${body}
+      `;
+    }
+
+    function render() {
+      const el = document.getElementById("app");
+      if (ui.screen === "shop") el.innerHTML = renderShop();
+      else if (ui.screen === "cart") el.innerHTML = renderCart();
+      else if (ui.screen === "orders") el.innerHTML = renderOrders();
+      else if (ui.screen === "admin") el.innerHTML = renderAdmin();
+      updateChrome();
+    }
+
+    /* --- Modal Helpers --- */
+    function closeModal() { document.getElementById("modalRoot").innerHTML = ""; }
+    function showModal(innerHtml) {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+          <div class="modal-sheet">
+            <div class="sheet-handle"></div>
+            ${innerHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function openAreaModal() {
+      showModal(`
+        <h3>Select Ahmedabad Area</h3>
+        <p class="text-sm text-muted">All over Ahmedabad delivery available (${esc(state.settings.deliveryWindow)}).</p>
+        <div class="stack" style="gap:6px;max-height:55vh;overflow-y:auto;">
+          ${AHMEDABAD_AREAS.map(a => `
+            <button class="btn ${state.selectedArea === a ? "btn-primary" : "btn-outline"}" style="justify-content:flex-start;" onclick="state.selectedArea='${esc(a)}';saveState();closeModal();render();">📍 ${esc(a)}</button>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function openWeightModal(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      const preset = IMAGE_PRESETS[p.imageKey] || IMAGE_PRESETS.curry;
+      let grams = Math.max(p.minWeight || 250, 500);
+      let unit = "g";
+      let cut = p.defaultCut || "Medium Curry Cut";
+
+      function draw() {
+        const quick = [250, 500, 750, 1000, 1500, 2000, 3000, 5000];
+        const cuts = [...new Set([p.defaultCut, ...CUT_STYLES])];
+        const displayVal = unit === "kg" ? Number((grams / 1000).toFixed(2)) : grams;
+        showModal(`
+          <div class="row-gap" style="align-items:flex-start;">
+            <div class="product-thumb ${preset.cls}" style="width:68px;height:68px;font-size:28px;">${preset.emoji}</div>
+            <div style="flex:1;">
+              <h3>${esc(p.name)}</h3>
+              <div class="fw-bold text-crimson">Today's Rate: ${rupee(p.ratePerKg)}/kg</div>
+              <div class="text-sm text-muted">${esc(p.desc)}</div>
+            </div>
+          </div>
+          <div>
+            <div class="fw-bold text-sm" style="margin-bottom:6px;">Quick Weight</div>
+            <div class="wrap-row">
+              ${quick.map(w => `<button class="chip ${grams === w ? "active" : ""}" onclick="window.__wm.setGrams(${w})">${fmtWeight(w)}</button>`).join("")}
+            </div>
+          </div>
+          <div class="card" style="background:var(--surface-low);box-shadow:none;">
+            <div class="row-between" style="margin-bottom:8px;">
+              <strong class="text-sm">⚖ Custom Exact Weight</strong>
+              <div class="row-gap" style="gap:4px;">
+                <button class="btn btn-sm ${unit === "g" ? "btn-primary" : "btn-outline"}" onclick="window.__wm.setUnit('g')">g</button>
+                <button class="btn btn-sm ${unit === "kg" ? "btn-primary" : "btn-outline"}" onclick="window.__wm.setUnit('kg')">kg</button>
+              </div>
+            </div>
+            <div class="row-gap">
+              <button class="step-btn" onclick="window.__wm.bump(${unit === "kg" ? -250 : -50})">−</button>
+              <input class="input" id="wmInput" type="number" step="${unit === "kg" ? "0.05" : "50"}" value="${displayVal}" oninput="window.__wm.typed(this.value)" style="text-align:center;font-weight:700;" />
+              <button class="step-btn" onclick="window.__wm.bump(${unit === "kg" ? 250 : 50})">+</button>
+            </div>
+            <div class="text-sm text-muted" style="margin-top:6px;">Minimum ${p.minWeight}g • Bulk up to 50 kg</div>
+          </div>
+          <div>
+            <div class="fw-bold text-sm" style="margin-bottom:6px;">Cut Preference</div>
+            <div class="wrap-row">
+              ${cuts.map(c => `<button class="chip ${cut === c ? "active-gold" : ""}" onclick="window.__wm.setCut('${esc(c)}')">${esc(c)}</button>`).join("")}
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Cutting / Cleaning Notes (Optional)</label>
+            <input class="input" id="wmNotes" placeholder="e.g., Remove extra fat, pack in 2 bags" />
+          </div>
+          <button class="btn btn-primary btn-block" id="wmBtn" style="min-height:50px;" onclick="window.__wm.confirm()">
+            🛒 Add ${fmtWeight(grams)} • ${rupee(calcPrice(p.ratePerKg, grams))}
+          </button>
+        `);
+      }
+
+      window.__wm = {
+        setGrams(g) { grams = Math.min(50000, Math.max(100, g)); draw(); },
+        setUnit(u) { unit = u; draw(); },
+        bump(delta) { grams = Math.min(50000, Math.max(100, grams + delta)); draw(); },
+        setCut(c) { const note = document.getElementById("wmNotes")?.value || ""; cut = c; draw(); const el = document.getElementById("wmNotes"); if (el) el.value = note; },
+        typed(raw) {
+          const v = parseFloat(raw);
+          if (!isNaN(v) && v > 0) {
+            const g = unit === "kg" ? Math.round(v * 1000) : Math.round(v);
+            if (g >= 100 && g <= 50000) {
+              grams = g;
+              const btn = document.getElementById("wmBtn");
+              if (btn) btn.textContent = `🛒 Add ${fmtWeight(grams)} • ${rupee(calcPrice(p.ratePerKg, grams))}`;
+            }
+          }
+        },
+        confirm() {
+          const notes = document.getElementById("wmNotes")?.value.trim() || "";
+          state.cart.unshift({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            productId: p.id, name: p.name, imageKey: p.imageKey,
+            ratePerKg: p.ratePerKg, weightGrams: grams, cutStyle: cut, notes, isCustom: false
+          });
+          saveState(); closeModal(); render();
+          toast(`Added ${fmtWeight(grams)} ${p.name}`);
+        }
+      };
+      draw();
+    }
+
+    function openCustomOrderModal() {
+      const defRate = state.products.find(p => p.available)?.ratePerKg || 240;
+      showModal(`
+        <h2>Custom Chicken Order</h2>
+        <p class="text-sm text-muted">Enter any custom product, exact weight in grams, or bulk party cut. Shop confirms final rate on call.</p>
+        <div class="field"><label class="field-label">Custom Product / Cut Name *</label><input class="input" id="coName" placeholder="e.g., Boneless Thigh Strips, Party Tandoori" /></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">Weight (grams) *</label><input class="input" type="number" id="coWeight" value="1000" oninput="updateCoPrice()" /></div>
+          <div class="field"><label class="field-label">Est. Rate / kg (₹)</label><input class="input" type="number" id="coRate" value="${defRate}" oninput="updateCoPrice()" /></div>
+        </div>
+        <div class="field"><label class="field-label">Cut Style</label><input class="input" id="coCut" value="Custom Cut" /></div>
+        <div class="field"><label class="field-label">Special Instructions</label><textarea class="textarea" id="coNotes" placeholder="e.g., Pack separately in 500g bags, skin on"></textarea></div>
+        <div id="coErr"></div>
+        <button class="btn btn-primary btn-block" id="coBtn" onclick="submitCustomOrder()">Add Custom Order • Est. ${rupee(defRate)}</button>
+      `);
+    }
+
+    function updateCoPrice() {
+      const w = parseInt(document.getElementById("coWeight").value) || 0;
+      const r = parseInt(document.getElementById("coRate").value) || 0;
+      document.getElementById("coBtn").textContent = `Add Custom Order • Est. ${rupee(calcPrice(r, w))}`;
+    }
+
+    function submitCustomOrder() {
+      const name = document.getElementById("coName").value.trim();
+      const weight = parseInt(document.getElementById("coWeight").value) || 0;
+      const rate = Math.max(1, parseInt(document.getElementById("coRate").value) || 240);
+      const cut = document.getElementById("coCut").value.trim() || "Custom Cut";
+      const notes = document.getElementById("coNotes").value.trim();
+      if (name.length < 3) { document.getElementById("coErr").innerHTML = `<div class="error-box">Enter a custom product or cut name.</div>`; return; }
+      if (weight < 100) { document.getElementById("coErr").innerHTML = `<div class="error-box">Minimum weight is 100g.</div>`; return; }
+      state.cart.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        productId: 0, name, imageKey: "hero", ratePerKg: rate,
+        weightGrams: weight, cutStyle: cut, notes, isCustom: true
+      });
+      saveState(); closeModal(); render();
+      toast(`Custom order '${name}' added`);
+    }
+
+    function openProductModal(id) {
+      const p = id ? state.products.find(x => x.id === id) : null;
+      showModal(`
+        <h2>${p ? "Edit Product" : "Add Custom Product"}</h2>
+        <div class="field"><label class="field-label">Product Name *</label><input class="input" id="pmName" value="${esc(p?.name || "")}" placeholder="e.g., Special Tandoori Leg Cut" /></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">Rate / kg (₹) *</label><input class="input" type="number" id="pmRate" value="${p?.ratePerKg || 250}" /></div>
+          <div class="field"><label class="field-label">Min Weight (g)</label><input class="input" type="number" id="pmMin" value="${p?.minWeight || 250}" /></div>
+        </div>
+        <div class="field">
+          <label class="field-label">Category</label>
+          <select class="select" id="pmCat">${EDIT_CATEGORIES.map(c => `<option value="${c}" ${(p?.category || "Curry Cuts") === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+        </div>
+        <div class="field">
+          <label class="field-label">Icon Style</label>
+          <select class="select" id="pmImg">${Object.entries(IMAGE_PRESETS).map(([k,v]) => `<option value="${k}" ${(p?.imageKey || "curry") === k ? "selected" : ""}>${v.emoji} ${v.label}</option>`).join("")}</select>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">Default Cut</label><input class="input" id="pmCut" value="${esc(p?.defaultCut || "Medium Curry Cut")}" /></div>
+          <div class="field"><label class="field-label">Badge Tag</label><input class="input" id="pmTag" value="${esc(p?.tag || "Custom")}" /></div>
+        </div>
+        <div class="field"><label class="field-label">Description</label><textarea class="textarea" id="pmDesc">${esc(p?.desc || "")}</textarea></div>
+        <div id="pmErr"></div>
+        <button class="btn btn-primary btn-block" onclick="saveAdminProduct(${p ? p.id : "null"})">${p ? "Save Changes" : "Save Custom Product"}</button>
+        ${p ? `<button class="btn btn-danger btn-block" onclick="deleteProduct(${p.id})">🗑 Delete Product</button>` : ""}
+      `);
+    }
+
+    function openAdminOrderModal(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      showModal(`
+        <div class="row-between">
+          <div>
+            <h2 class="text-crimson">${esc(o.orderCode)}</h2>
+            <div class="text-sm text-muted">${fmtTime(o.createdAt)}</div>
+          </div>
+          ${statusBadge(o.status)}
+        </div>
+        <div class="card" style="background:var(--surface-low);box-shadow:none;">
+          <strong>${esc(o.customerName)}</strong>
+          <div class="text-sm">${esc(o.area)} • ${esc(o.address)}</div>
+          <div class="text-sm" style="color:var(--saffron);font-weight:600;margin-top:3px;">Slot: ${esc(o.deliverySlot)}</div>
+          <div class="row-gap" style="margin-top:8px;">
+            <a href="tel:+91${esc(o.customerPhone)}" class="btn btn-primary btn-sm" style="text-decoration:none;">📞 Call ${esc(o.customerPhone)}</a>
+          </div>
+        </div>
+        <div class="text-sm" style="white-space:pre-line;"><strong>Items (${fmtWeight(o.totalWeight)}):</strong>\n${esc(o.itemsText)}</div>
+        <div class="divider"></div>
+        <div class="row-between">
+          <div>
+            <strong class="text-crimson font-display" style="font-size:20px;">Total: ${rupee(o.totalAmount)}</strong>
+            <div class="text-sm">${esc(o.paymentMethod)} • ${esc(o.paymentStatus)} ${o.upiRef ? `(UTR: ${esc(o.upiRef)})` : ""}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="toggleOrderPaid(${o.id})">${o.paymentStatus === "Paid" ? "Mark Pending" : "✓ Mark Paid"}</button>
+        </div>
+        <div>
+          <div class="fw-bold text-sm" style="margin-bottom:6px;">Update Order Status</div>
+          <div class="wrap-row">
+            ${ORDER_STATUSES.map(st => `<button class="chip ${o.status === st.code ? "active" : ""}" onclick="setOrderStatus(${o.id},'${st.code}',true)">${st.label}</button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Admin / Rider Note</label>
+          <input class="input" id="aoNote" value="${esc(o.adminNotes || "")}" placeholder="e.g., Dispatched with rider" />
+        </div>
+        <div class="row-gap">
+          <button class="btn btn-danger" onclick="deleteOrder(${o.id})">🗑</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="saveOrderNote(${o.id})">Save Note & Done</button>
+        </div>
+      `);
+    }
+
+    /* --- Actions --- */
+    function onSearchInput(val) { ui.search = val; render(); const el = document.getElementById("searchBox"); if (el) { el.focus(); el.setSelectionRange(val.length, val.length); } }
+    function setCategory(c) { ui.category = c; render(); }
+
+    function quickAdd(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      state.cart.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        productId: p.id, name: p.name, imageKey: p.imageKey,
+        ratePerKg: p.ratePerKg, weightGrams: 500, cutStyle: p.defaultCut, notes: "", isCustom: false
+      });
+      saveState(); render();
+      toast(`Added 500 g ${p.name}`);
+    }
+
+    function changeCartWeight(id, delta) {
+      const item = state.cart.find(x => x.id === id);
+      if (!item) return;
+      const next = item.weightGrams + delta;
+      if (next < 100) state.cart = state.cart.filter(x => x.id !== id);
+      else item.weightGrams = next;
+      saveState(); render();
+    }
+
+    function removeCartItem(id) {
+      state.cart = state.cart.filter(x => x.id !== id);
+      saveState(); render(); toast("Item removed");
+    }
+
+    function clearCart() {
+      state.cart = []; saveState(); render();
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => toast(text));
+      else toast(msg);
+    }
+
+    function placeOrder() {
+      const d = window.__checkoutDraft;
+      const errEl = document.getElementById("checkoutError");
+      const showErr = (m) => { errEl.innerHTML = `<div class="error-box">${esc(m)}</div>`; };
+      if (!d || d.name.trim().length < 2) return showErr("Please enter your full name.");
+      const phone = d.phone.replace(/\D/g, "");
+      if (phone.length < 10) return showErr("Please enter a valid 10-digit mobile number.");
+      if (d.address.trim().length < 8) return showErr("Please enter your complete Ahmedabad delivery address.");
+      if (d.payment === "UPI" && d.upiRef.trim() && d.upiRef.trim().length < 6) return showErr("Enter a valid UPI UTR number (or leave blank).");
+
+      const subtotal = state.cart.reduce((sum, i) => sum + calcPrice(i.ratePerKg, i.weightGrams), 0);
+      const deliveryFee = subtotal >= state.settings.freeDeliveryAbove ? 0 : state.settings.deliveryCharge;
+      const totalAmount = subtotal + deliveryFee;
+      const totalWeight = state.cart.reduce((sum, i) => sum + i.weightGrams, 0);
+      const itemsText = state.cart.map(i =>
+        `${i.name}${i.isCustom ? " [Custom]" : ""} — ${fmtWeight(i.weightGrams)} @ ${rupee(i.ratePerKg)}/kg • ${i.cutStyle} = ${rupee(calcPrice(i.ratePerKg, i.weightGrams))}${i.notes ? ` (${i.notes})` : ""}`
+      ).join("\n");
+
+      const order = {
+        id: Date.now(),
+        orderCode: `KCS-${1001 + state.orders.length}`,
+        customerName: d.name.trim(),
+        customerPhone: phone,
+        area: state.selectedArea,
+        address: d.address.trim(),
+        deliverySlot: d.slot,
+        paymentMethod: d.payment,
+        paymentStatus: d.payment === "UPI" && d.upiRef.trim() ? "Verify Pending" : "Pending",
+        upiRef: d.upiRef.trim(),
+        itemsText, totalWeight, subtotal, deliveryFee, totalAmount,
+        status: "PENDING", adminNotes: "", createdAt: Date.now()
+      };
+      state.orders.unshift(order);
+      state.cart = [];
+      ui.lastReceipt = order;
+      window.__checkoutDraft = null;
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      toast(`Order ${order.orderCode} placed!`);
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value;
+      if (pin === state.settings.adminPin) {
+        ui.adminUnlocked = true; render();
+      } else {
+        document.getElementById("pinErr").innerHTML = `<div class="error-box">Incorrect PIN</div>`;
+      }
+    }
+
+    function bumpDraftRate(id, delta) {
+      const next = Math.max(1, (parseInt(ui.draftRates[id]) || 0) + delta);
+      ui.draftRates[id] = next;
+      const el = document.getElementById("rate_" + id);
+      if (el) el.value = next;
+    }
+
+    function saveSingleRate(id) {
+      const p = state.products.find(x => x.id === id);
+      const val = parseInt(document.getElementById("rate_" + id)?.value) || 0;
+      if (!p || val <= 0) return;
+      p.ratePerKg = val;
+      ui.draftRates[id] = val;
+      state.settings.ratesUpdatedAt = Date.now();
+      saveState(); render();
+      toast(`${p.name} updated to ${rupee(val)}/kg`);
+    }
+
+    function publishAllRates() {
+      state.products.forEach(p => {
+        const v = parseInt(ui.draftRates[p.id]) || 0;
+        if (v > 0) p.ratePerKg = v;
+      });
+      state.settings.ratesUpdatedAt = Date.now();
+      saveState(); render();
+      toast("All daily rates published live!");
+    }
+
+    function toggleAvailability(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.available = !p.available;
+      saveState(); render();
+      toast(`${p.name}: ${p.available ? "Available" : "Out of Stock"}`);
+    }
+
+    function saveAdminProduct(existingId) {
+      const name = document.getElementById("pmName").value.trim();
+      const ratePerKg = parseInt(document.getElementById("pmRate").value) || 0;
+      const minWeight = Math.max(100, parseInt(document.getElementById("pmMin").value) || 250);
+      const category = document.getElementById("pmCat").value;
+      const imageKey = document.getElementById("pmImg").value;
+      const defaultCut = document.getElementById("pmCut").value.trim() || "Custom Cut";
+      const tag = document.getElementById("pmTag").value.trim() || "Custom";
+      const desc = document.getElementById("pmDesc").value.trim() || "Fresh custom cut prepared hygienically on order.";
+
+      if (name.length < 2) { document.getElementById("pmErr").innerHTML = `<div class="error-box">Enter a product name.</div>`; return; }
+      if (ratePerKg <= 0) { document.getElementById("pmErr").innerHTML = `<div class="error-box">Enter a valid rate per kg.</div>`; return; }
+
+      if (existingId) {
+        const p = state.products.find(x => x.id === existingId);
+        if (p) Object.assign(p, { name, ratePerKg, minWeight, category, imageKey, defaultCut, tag, desc, isCustom: true });
+        toast(`Updated ${name}`);
+      } else {
+        state.products.push({
+          id: Date.now(), name, ratePerKg, minWeight, category, imageKey, defaultCut, tag, desc, available: true, isCustom: true
+        });
+        toast(`Added custom product '${name}'`);
+      }
+      state.settings.ratesUpdatedAt = Date.now();
+      saveState(); closeModal(); render();
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      saveState(); closeModal(); render();
+      toast("Product deleted");
+    }
+
+    function setOrderStatus(id, status, reopenModal) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = status;
+      saveState(); render();
+      toast(`Order ${o.orderCode} → ${status.replace(/_/g," ")}`);
+      if (reopenModal) openAdminOrderModal(id);
+    }
+
+    function toggleOrderPaid(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.paymentStatus = o.paymentStatus === "Paid" ? "Pending" : "Paid";
+      saveState(); render(); openAdminOrderModal(id);
+    }
+
+    function saveOrderNote(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.adminNotes = document.getElementById("aoNote").value.trim();
+      saveState(); closeModal(); render(); toast("Order note saved");
+    }
+
+    function deleteOrder(id) {
+      state.orders = state.orders.filter(x => x.id !== id);
+      saveState(); closeModal(); render(); toast("Order removed");
+    }
+
+    function saveSettings() {
+      const s = state.settings;
+      s.upiId = document.getElementById("set_upiId").value.trim() || "kadrichicken@upi";
+      s.upiAccountName = document.getElementById("set_upiName").value.trim() || "Kadri Chicken Supplier";
+      s.upiNote = document.getElementById("set_upiNote").value.trim();
+      s.businessName = document.getElementById("set_bizName").value.trim() || "KADRI CHICKEN SUPPLIER";
+      s.tagline = document.getElementById("set_tagline").value.trim();
+      s.ownerPhone = document.getElementById("set_phone").value.trim();
+      s.serviceArea = document.getElementById("set_area").value.trim() || "All Over Ahmedabad";
+      s.deliveryWindow = document.getElementById("set_window").value.trim() || "1:00 PM – 5:00 PM";
+      s.deliveryCharge = parseInt(document.getElementById("set_fee").value) || 0;
+      s.freeDeliveryAbove = parseInt(document.getElementById("set_freeAbove").value) || 0;
+      s.dailyRateNotice = document.getElementById("set_notice").value.trim();
+      s.pinLockEnabled = document.getElementById("set_pinToggle").classList.contains("on");
+      s.adminPin = document.getElementById("set_pin").value.trim() || "1234";
+      saveState(); render(); toast("Shop & UPI settings saved!");
+    }
+
+    render();
+  </script>
+</body>
+</html>
