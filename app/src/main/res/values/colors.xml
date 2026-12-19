@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_crimson">#FF92151B</color>
+    <color name="brand_crimson_dark">#FF6E0E13</color>
+    <color name="brand_saffron">#FFC77B19</color>
+    <color name="brand_fresh_green">#FF1B6B3A</color>
+    <color name="brand_cream">#FFFBF8F3</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

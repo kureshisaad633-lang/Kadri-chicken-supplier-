@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Kadri Chicken</string>
+    <string name="business_full_name">KADRI CHICKEN SUPPLIER</string>
+    <string name="business_tagline">Fresh Halal Poultry • Ahmedabad</string>
+    <string name="delivery_banner_title">All Over Ahmedabad Delivery</string>
+    <string name="delivery_banner_time">Delivery Time: 1:00 PM – 5:00 PM</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_admin">Admin</string>
+    <string name="todays_rates">Today\'s Live Rates</string>
+    <string name="custom_order_title">Custom Cut / Special Request</string>
+    <string name="custom_order_subtitle">Want a specific weight, marinade cut, or bulk party order?</string>
+    <string name="action_add_to_cart">Add to Cart</string>
+    <string name="action_place_order">Place Order</string>
+    <string name="payment_cod">Cash on Delivery</string>
+    <string name="payment_upi">UPI Payment</string>
+    <string name="cd_brand_logo">Kadri Chicken Supplier logo</string>
+    <string name="cd_hero_banner">Fresh farm chicken cuts on a butcher block</string>
+    <string name="cd_product_image">Product photograph</string>
+</resources>

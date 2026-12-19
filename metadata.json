@@ -1,0 +1,6 @@
+{
+  "name": "Kadri Chicken",
+  "description": "Fresh chicken delivery across Ahmedabad (1 PM - 5 PM) with daily rates, custom weights, COD/UPI checkout, and an admin panel to manage orders and rates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
